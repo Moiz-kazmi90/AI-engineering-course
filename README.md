@@ -109,7 +109,6 @@ For every topic, I will:
 By completing this roadmap, I aim to independently design, develop, evaluate, and deploy production-oriented AI applications.
 
 My long-term career direction:
-
 **Software Engineering + AI Engineering + Agentic AI + Cloud & DevOps**
 
 I believe in learning by building, documenting, experimenting, and continuously improving.
