@@ -372,4 +372,4 @@ Pydantic and structured outputs are useful in:
 - LLM structured output generation
 - Validation error handling
 - Structured extraction from unstructured text
-- Integration with LangChain and LangGraph
+- Integration with LangChain and LangGraph.
