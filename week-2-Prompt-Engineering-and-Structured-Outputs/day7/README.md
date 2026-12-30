@@ -1,14 +1,14 @@
 # AI Shopping Agent – Tool Calling with Groq
 
-A Python-based AI Shopping Agent that uses **LLM Tool Calling** to understand user requests, execute Python functions, perform calculations, and generate accurate responses.
+A Python-based AI Shopping Agent that uses **LLM Native Tool Calling** to understand user requests, execute Python functions, perform calculations, and generate accurate responses.
 
-This project demonstrates how to build an AI agent using Groq API and native function/tool calling instead of manually parsing LLM responses with regular expressions.
+Built using **uv** for modern Python project and dependency management, and Groq API with the GPT-OSS 20B model.
 
 ## Overview
 
-The AI Shopping Agent can understand shopping-related questions, retrieve product prices through custom Python tools, perform mathematical calculations, and return a final answer.
+The AI Shopping Agent understands shopping-related questions, retrieves product prices through custom Python tools, performs mathematical calculations, and returns a final answer.
 
-For example:
+### Example
 
 **User Input:**
 ```text
@@ -17,13 +17,6 @@ I have 5000 rupees.
 What is the price of an iPhone 17?
 How much money will I have left?
 ```
-
-**Agent Execution:**
-1. Understands the user's request.
-2. Calls `get_product_price` to retrieve the product price.
-3. Receives the tool result.
-4. Calls `calculator` to calculate the remaining balance.
-5. Generates the final response.
 
 **Expected Output:**
 ```text
@@ -35,27 +28,29 @@ Your remaining balance: 4000 rupees
 
 ## Features
 
-- **LLM Integration:** Uses Groq API with the GPT-OSS 20B model.
-- **Native Tool Calling:** Uses the model's structured function-calling capabilities.
-- **Custom Python Tools:** Integrates Python functions into the AI agent.
-- **Product Price Lookup:** Retrieves product prices using a predefined dictionary.
-- **Safe Calculator:** Uses Python's `ast` module instead of unrestricted `eval()`.
-- **JSON Argument Parsing:** Extracts structured arguments from tool calls.
-- **Conversation Management:** Maintains message history throughout agent execution.
-- **Tool Execution Loop:** Allows the model to call multiple tools when required.
-- **Error Handling:** Handles invalid tool arguments and execution errors.
-- **Maximum Step Limit:** Prevents unlimited agent execution.
+- LLM integration using Groq API.
+- GPT-OSS 20B language model.
+- Native function/tool calling.
+- Custom Python tool execution.
+- Product price lookup.
+- Safe mathematical calculations using AST.
+- JSON-based tool argument parsing.
+- Conversation history management.
+- Iterative agent execution.
+- Error handling and maximum step limits.
+- Dependency management using uv.
 
 ## Tech Stack
 
 | Technology | Purpose |
 |---|---|
 | Python | Core programming language |
+| uv | Python project and dependency management |
 | Groq API | LLM inference |
 | GPT-OSS 20B | Language model |
-| Groq Python SDK | API communication |
-| JSON | Tool argument parsing |
-| AST | Safe mathematical expression parsing |
+| Groq Python SDK | API integration |
+| JSON | Structured tool arguments |
+| AST | Safe expression parsing |
 | Operator | Mathematical operations |
 | python-dotenv | Environment variable management |
 
@@ -64,7 +59,10 @@ Your remaining balance: 4000 rupees
 ```text
 AI-Shopping-Agent/
 │
+├── .venv/
 ├── agent.py
+├── pyproject.toml
+├── uv.lock
 ├── .env
 ├── .gitignore
 └── README.md
@@ -73,47 +71,35 @@ AI-Shopping-Agent/
 ## Requirements
 
 - Python 3.10+
-- Groq API Key
+- uv package manager
+- Groq API key
 - Internet connection
-- Basic understanding of Python
 
 ## Installation and Setup
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/AI-Shopping-Agent.git
+git clone https://github.com/YOUR_USERNAME/ai-shopping-agent-tool-calling.git
 ```
 
 ### 2. Navigate to the Project
 
 ```bash
-cd AI-Shopping-Agent
+cd ai-shopping-agent-tool-calling
 ```
 
-### 3. Create a Virtual Environment
+### 3. Install Dependencies
 
-Linux / macOS:
+Install all project dependencies using uv:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+uv sync
 ```
 
-Windows:
+This command creates the virtual environment if needed and installs dependencies defined in `pyproject.toml` and `uv.lock`.
 
-```bash
-python -m venv .venv
-.venv\Scripts\activate
-```
-
-### 4. Install Dependencies
-
-```bash
-pip install groq python-dotenv
-```
-
-### 5. Configure Environment Variables
+### 4. Configure Environment Variables
 
 Create a `.env` file in the project root:
 
@@ -127,15 +113,13 @@ https://console.groq.com/keys
 
 **Important:** Never upload your `.env` file or expose your API key on GitHub.
 
-### 6. Run the Agent
+### 5. Run the Agent
 
 ```bash
-python agent.py
+uv run agent.py
 ```
 
 ## Available Tools
-
-The agent currently has two custom tools.
 
 ### 1. get_product_price(product)
 
@@ -160,8 +144,6 @@ Currently supported products:
 | iPhone 17 | 1000 PKR |
 | iPhone 15 | 500 PKR |
 
-These are demonstration values, not actual market prices.
-
 ### 2. calculator(expression)
 
 Performs mathematical calculations using Python's AST module.
@@ -185,7 +167,7 @@ Supported operations:
 - Multiplication (*)
 - Division (/)
 
-The calculator validates the expression and only permits supported numeric operations.
+The calculator validates expressions and permits only supported numeric operations.
 
 ## How the Agent Works
 
@@ -195,7 +177,7 @@ This project follows a tool-calling agent architecture.
              User Question
                    |
                    v
-             Groq LLM
+                Groq LLM
                    |
                    v
           Understand the Request
@@ -214,13 +196,13 @@ This project follows a tool-calling agent architecture.
            +-------+-------+
                    |
                    v
-             Tool Results
+              Tool Results
                    |
                    v
-            Back to the LLM
+             Back to the LLM
                    |
                    v
-             Final Answer
+              Final Answer
 ```
 
 ### Execution Workflow
@@ -228,82 +210,58 @@ This project follows a tool-calling agent architecture.
 1. Initialize the Groq client using the API key.
 2. Define custom Python functions.
 3. Register functions in the `FUNCTIONS` dictionary.
-4. Describe tools using JSON schemas.
+4. Define tool schemas using JSON.
 5. Send the user question and available tools to the LLM.
-6. Receive structured tool calls from the model.
-7. Parse tool arguments using `json.loads()`.
+6. Receive structured tool calls.
+7. Parse arguments using `json.loads()`.
 8. Execute the corresponding Python functions.
 9. Send tool results back using the `tool` message role.
 10. Repeat until the model generates its final response or the maximum step limit is reached.
 
-## Understanding Native Tool Calling
+## Native Tool Calling
 
 Unlike basic prompt-based agents that extract actions using regular expressions, this project uses Groq's native tool-calling interface.
 
-Example tool definition:
+The LLM generates structured tool calls, and the Python application executes the requested functions.
 
-```python
-{
-    "type": "function",
-    "function": {
-        "name": "calculator",
-        "description": "Solve a math expression",
-        "parameters": {
-            "type": "object",
-            "properties": {
-                "expression": {
-                    "type": "string"
-                }
-            },
-            "required": ["expression"]
-        }
-    }
-}
-```
-
-The model can generate a structured tool call, which the Python application executes.
-
-This makes tool integration more structured and reliable than parsing free-form text.
+This provides a more structured approach to connecting LLMs with external Python functionality.
 
 ## Configuration
-
-The agent uses the following configuration:
 
 ```python
 MODEL = "openai/gpt-oss-20b"
 MAX_STEPS = 8
 ```
 
-- `MODEL`: Specifies the LLM used by the agent.
-- `MAX_STEPS`: Limits the number of agent iterations.
+- `MODEL`: Specifies the language model.
+- `MAX_STEPS`: Limits agent iterations.
 - `temperature=0`: Encourages consistent responses.
-- `reasoning_effort="low"`: Configures the reasoning effort for the supported model/API.
+- `reasoning_effort="low"`: Sets the reasoning effort for the supported model/API.
 
 ## Security Considerations
-
-This project includes several basic security improvements:
 
 - API keys are stored in environment variables.
 - The calculator avoids unrestricted `eval()`.
 - AST validation restricts supported mathematical operations.
-- Tool execution is limited to registered Python functions.
-- Agent iterations have a maximum step limit.
+- Only registered Python functions can be executed through the tool registry.
+- Maximum agent steps prevent unlimited execution.
 
-**Production considerations:** Further validation is still necessary. For example, add numeric input limits, divide-by-zero handling, tool argument schema validation, and restrictions on resource-intensive calculations.
+Production applications should additionally implement input validation, numeric limits, divide-by-zero handling, and resource restrictions.
 
 
 ## Learning Outcomes
 
 Through this project, I practiced:
 
-- Understanding LLM-powered AI agents.
-- Implementing native function/tool calling.
+- Building LLM-powered AI agents.
+- Implementing native tool calling.
 - Designing custom Python tools.
 - Working with JSON schemas and structured arguments.
-- Managing agent conversation history.
+- Managing conversation history.
 - Implementing iterative tool execution.
-- Understanding the difference between LLM reasoning and external tool execution.
-- Building safer Python execution logic.
+- Understanding the interaction between LLMs and external tools.
+- Using AST for safer mathematical expression evaluation.
+- Managing Python projects and dependencies using uv.
 
 ## Author
 
@@ -311,8 +269,8 @@ Through this project, I practiced:
 
 Aspiring Software Engineer | AI Engineer | DevOps & Cloud Enthusiast
 
-- GitHub: https://github.com/Moiz-kazmi90
+GitHub: https://github.com/Moiz-kazmi90
 
 ---
 
-*This project is part of my hands-on AI Engineering learning journey, focused on building practical LLM applications and intelligent agents.*
+*Part of my hands-on AI Engineering learning journey, focused on building practical LLM applications and intelligent agents.*
